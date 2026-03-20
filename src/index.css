@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 33% 97%;
+    --foreground: 30 10% 15%;
+
+    --card: 30 30% 95%;
+    --card-foreground: 30 10% 15%;
+
+    --popover: 30 33% 97%;
+    --popover-foreground: 30 10% 15%;
+
+    --primary: 38 60% 50%;
+    --primary-foreground: 30 33% 97%;
+
+    --secondary: 20 30% 90%;
+    --secondary-foreground: 30 10% 25%;
+
+    --muted: 30 20% 92%;
+    --muted-foreground: 30 10% 45%;
+
+    --accent: 350 40% 85%;
+    --accent-foreground: 350 40% 25%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 38 60% 50%;
+
+    --radius: 0.75rem;
+
+    --gold: 38 60% 50%;
+    --gold-light: 38 70% 70%;
+    --gold-dark: 38 50% 35%;
+    --cream: 30 33% 97%;
+    --cream-dark: 30 25% 90%;
+    --blush: 350 40% 90%;
+    --blush-dark: 350 35% 75%;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-md border border-border/50 rounded-xl shadow-lg;
+  }
+  .btn-gold {
+    @apply bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold 
+           transition-all duration-300 hover:shadow-[0_0_25px_hsl(38,60%,50%,0.4)] 
+           hover:scale-105 active:scale-95;
+  }
+  .btn-gold-outline {
+    @apply border-2 border-primary text-primary px-8 py-3 rounded-full font-semibold 
+           transition-all duration-300 hover:bg-primary hover:text-primary-foreground 
+           hover:shadow-[0_0_25px_hsl(38,60%,50%,0.3)] hover:scale-105 active:scale-95;
+  }
+  .section-heading {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-foreground;
+    font-family: var(--font-heading);
+  }
+  .section-subheading {
+    @apply text-muted-foreground text-lg max-w-2xl mx-auto;
+  }
+  .gold-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[hsl(38,60%,50%)] via-[hsl(38,70%,65%)] to-[hsl(38,60%,50%)];
+  }
+}
+
+@layer utilities {
+  .snowflake {
+    position: fixed;
+    top: -10px;
+    color: hsl(38, 60%, 80%);
+    font-size: 1em;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.6;
+    animation: snowfall linear infinite;
+  }
+  /* Improved Golden Snowflakes */
+  .snowflake.golden {
+    color: #C9A227;
+    text-shadow: 0 0 5px #E6D3A3, 0 0 10px #F7E7CE;
+    opacity: 0.8;
+  }
+  .snowflake.golden-light {
+    color: #E6D3A3;
+    text-shadow: 0 0 5px #F7E7CE;
+    opacity: 0.7;
+  }
+  .snowflake.golden-sparkle {
+    color: #F7E7CE;
+    text-shadow: 0 0 8px #C9A227, 0 0 15px #E6D3A3;
+    opacity: 0.9;
+  }
+  @keyframes snowfall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+  }
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px hsl(38, 60%, 50%, 0.3); }
+    50% { box-shadow: 0 0 20px hsl(38, 60%, 50%, 0.6), 0 0 40px hsl(38, 60%, 50%, 0.3); }
+  }
+  /* Marquee Animation */
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  @keyframes marquee2 {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-200%); }
+  }
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
+  .animate-marquee2 {
+    animation: marquee2 25s linear infinite;
+  }
+  /* Hero Text Animation */
+  @keyframes slide-glow {
+    0%, 100% { 
+      transform: translateX(0);
+      text-shadow: 0 0 20px rgba(201, 162, 39, 0.5);
+    }
+    50% { 
+      transform: translateX(10px);
+      text-shadow: 0 0 40px rgba(201, 162, 39, 0.8), 0 0 60px rgba(201, 162, 39, 0.4);
+    }
+  }
+  .animate-slide-glow {
+    animation: slide-glow 4s ease-in-out infinite;
+  }
+  /* Floating animation */
+  @keyframes floating {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(2deg); }
+    50% { transform: translateY(-5px) rotate(-1deg); }
+    75% { transform: translateY(-15px) rotate(1deg); }
+  }
+  .animate-floating {
+    animation: floating 6s ease-in-out infinite;
+  }
+  /* Section fade up animation */
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fade-up {
+    animation: fade-up 0.8s ease-out forwards;
+  }
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  .animate-sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
